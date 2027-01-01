@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.0.2</Version>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src</PathMap>
+  </PropertyGroup>
+  <Target Name="StageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <From>$(MSBuildProjectDirectory)/../mod/$(AssemblyName)</From>
+      <To>$(MSBuildProjectDirectory)/../artifacts/$(AssemblyName)</To>
+    </PropertyGroup>
+    <Copy SourceFiles="$(From)/$(AssemblyName).mod;$(From)/meitou.json;$(TargetPath)"
+          DestinationFolder="$(To)" />
+  </Target>
+</Project>

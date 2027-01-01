@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <MeitouDir Condition="'$(MeitouDir)'==''">$(MSBuildThisFileDirectory)lib</MeitouDir>
+    <CopyRefs Condition="'$(MSBuildProjectName)'=='Check'">true</CopyRefs>
+    <CopyRefs Condition="'$(CopyRefs)'==''">false</CopyRefs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(MeitouDir)/0Harmony.dll" Private="$(CopyRefs)" />
+    <Reference Include="$(MeitouDir)/Meitou.Core.dll" Private="$(CopyRefs)" />
+    <Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="$(CopyRefs)" />
+    <Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="$(CopyRefs)" />
+    <Reference Include="$(MeitouDir)/MeitouClient.dll" Private="$(CopyRefs)" />
+  </ItemGroup>
+</Project>
