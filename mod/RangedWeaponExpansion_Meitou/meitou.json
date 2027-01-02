@@ -1,8 +1,7 @@
 {
   "id": "RangedWeaponExpansion_Meitou",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "apiVersion": 11,
-  "gameVersion": ">=0.57.0 <0.57.1",
   "assemblies": ["RangedWeaponExpansion_Meitou.dll"],
   "entry": "Lolu.RangedWeaponExpansion.Plugin"
 }

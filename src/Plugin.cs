@@ -51,7 +51,7 @@ public sealed partial class Plugin : IMod
             Patch(CS,"FireTurret",[typeof(World),Turret,typeof(int),typeof(CharacterCold),typeof(int),
                 typeof(System.Numerics.Vector3),typeof(System.Numerics.Vector3)],nameof(FirePatch));
             InstallPanel(h);
-            context.Log("Ranged Weapon Expansion v0.0.2 initialized: 7 hooks");
+            context.Log("Ranged Weapon Expansion v0.0.3 initialized: 7 hooks");
         }
         catch(Exception e)
         {

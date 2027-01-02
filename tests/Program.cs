@@ -20,8 +20,8 @@ if (args is not ["check"]) throw new ArgumentException("Use init or check");
 string dir = Path.GetFullPath(Path.Combine("artifacts", id));
 string path = Path.Combine(dir, id + ".mod");
 var m = CodeModManifest.Read(Path.Combine(dir, "meitou.json"));
-if (m.Id != id || !ModApi.Supports(m.ApiVersion) || m.ApiVersion != 11 ||
-    m.Version != new CodeModVersion(0, 0, 2) || m.Entry != "Lolu.RangedWeaponExpansion.Plugin" ||
+if (m.GameVersion is not null || m.Id != id || !ModApi.Supports(m.ApiVersion) || m.ApiVersion != 11 ||
+    m.Version != new CodeModVersion(0, 0, 3) || m.Entry != "Lolu.RangedWeaponExpansion.Plugin" ||
     m.Assemblies.Single() != id + ".dll" || !File.Exists(Path.Combine(dir, id + ".dll")))
     throw new InvalidDataException("Manifest mismatch");
 var order = new LoadOrder();
@@ -36,8 +36,10 @@ if(Environment.GetEnvironmentVariable("RWE_TEST_DE") is {Length:>0} folder)
     var de=new ModInfo("DodgeExpansion_Meitou",Path.Combine(folder,"DodgeExpansion_Meitou.mod"),ModSource.Local);
     mods=Environment.GetEnvironmentVariable("DE_FIRST")=="1"?[de,info]:[info,de];
 }
+var client = typeof(ModContext).Assembly.GetName().Version ?? throw new InvalidDataException("Missing client version");
+Console.WriteLine($"MeitouClient {client} | RWE {m.Version} | gameVersion omitted");
 var host = ModHost.Load(new ModHostOptions(mods, db, pop, () => null,
-    GameVersion: new CodeModVersion(0, 57, 0)));
+    GameVersion: new CodeModVersion(client.Major, client.Minor, client.Build)));
 if (host.Mods.Count != mods.Length || !host.Mods.Any(x=>x.Instance?.GetType().FullName==m.Entry))
     throw new InvalidOperationException("Load failed: " + string.Join(" | ", host.Notices));
 Console.WriteLine($"PASS {m.Id} API {m.ApiVersion}");
